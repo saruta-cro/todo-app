@@ -7,10 +7,28 @@
 ## 動かし方
 
 1. `npm install`
-2. `npm run dev`
-3. http://localhost:3000 を開く
+2. `cp .env.example .env.local` して、値を入れる（下の「環境変数」）
+3. `npm run dev`
+4. http://localhost:3000 を開く。http://localhost:3000/api/health が `{"ok":true,…}` を返せば、Supabase につながっている
 
 Node.js は 22 を使う（`.nvmrc`）。
+
+## 環境変数
+
+| 名前 | 中身 |
+|---|---|
+| `NEXT_PUBLIC_SUPABASE_URL` | Supabase のプロジェクトの URL |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Supabase の publishable key（ブラウザに出てよい鍵） |
+
+値は Supabase の画面の Project Settings → API Keys にある。置き場は環境ごとに違う。
+
+| 環境 | 値を置く所 | つなぐ先 |
+|---|---|---|
+| 手元 | `.env.local`（git に入らない） | 開発用のプロジェクト |
+| 確認用 URL | Vercel の環境変数（Preview） | 開発用のプロジェクト |
+| 本番 | Vercel の環境変数（Production） | 本番用のプロジェクト |
+
+秘密の鍵（secret key）は、コード・コミット・Issue・PR に書かない。
 
 ## コマンド
 
@@ -55,4 +73,4 @@ Node.js は 22 を使う（`.nvmrc`）。
 | リポジトリ・チケット・CI | https://github.com/saruta-cro/todo-app |
 | 本番 | https://todo-app-nu-two-78.vercel.app |
 | ホスティング | Vercel。`main` に入ると本番に出る。PR を出すと、その PR 専用の確認用 URL が発行される |
-| DB・認証 | Supabase（まだつないでいない） |
+| DB・認証 | Supabase（開発用と本番用の2つ。つなぐ入口は `src/lib/supabase/`） |
