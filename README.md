@@ -34,7 +34,7 @@ Node.js は 22 を使う（`.nvmrc`）。
 
 ## 開発の進め方
 
-`main` は直接編集しない。変更は必ず PR を通す。分担・テストの進め方・レビューで見る所などの詳しい説明は、[`docs/dev-flow.md`](docs/dev-flow.md)。
+`main` は直接編集しない。変更は必ず PR を通す。分担・テストの進め方・レビューで見る所などの詳しい説明は、[`docs/dev-flow.md`](docs/dev-flow.md)。テストの種類と、それぞれが何を担保するかは、[`docs/testing.md`](docs/testing.md)。
 
 1. Issue（チケット）を作る。完成の条件・確かめ方・触らない範囲を書く
 2. `main` から作業ブランチを切る（`feature/<Issue番号>-<内容>`）
