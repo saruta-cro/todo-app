@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# todo-app
 
-## Getting Started
+ログインして、自分の ToDo を追加・完了・削除できるアプリ。
 
-First, run the development server:
+チケット → ブランチ → PR という、チーム開発と同じ手順で作ることを目的にしている。
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## 動かし方
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+1. `npm install`
+2. `npm run dev`
+3. http://localhost:3000 を開く
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Node.js は 22 を使う（`.nvmrc`）。
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## コマンド
 
-## Learn More
+| コマンド | 何をするか |
+|---|---|
+| `npm run dev` | 開発用に起動する |
+| `npm run check` | 検査（型チェック → lint → テスト）。コミット前に自動で走る |
+| `npm run build` | 本番用にビルドする |
+| `npm run typecheck` / `lint` / `test` | 検査を1つずつ流す |
 
-To learn more about Next.js, take a look at the following resources:
+## どこに何を置くか
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `src/app/` — 画面と API。フォルダが URL になる。処理の中身は書かず、`src/features/` を呼ぶ
+- `src/features/<機能の名前>/` — 機能ごとの処理と、その機能だけが使う部品
+- `src/components/ui/` — どの機能からも使う共通の部品
+- `src/lib/` — どの機能からも使う共通の処理
+- `test/` — 単体テスト（`*.test.ts`）
+- `docs/adr/` — 設計上の決定の記録（1決定＝1枚）
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+分け方の理由は `docs/adr/0002-folder-structure.md`。
 
-## Deploy on Vercel
+## 開発の進め方
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+`main` は直接編集しない。変更は必ず PR を通す。
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Issue（チケット）を作る。完成の条件・確かめ方・触らない範囲を書く
+2. `main` から作業ブランチを切る（`feature/<Issue番号>-<内容>`）
+3. 実装してコミットする（コミット前に `npm run check` が走る）
+4. 作業ブランチを push して、PR を出す（`Closes #<番号>` を書く）
+5. CI が緑になったのを確かめ、差分を読んで、マージする
+
+## 環境
+
+| 何 | どこ |
+|---|---|
+| リポジトリ・チケット・CI | https://github.com/saruta-cro/todo-app |
+| ホスティング | Vercel（まだつないでいない） |
+| DB・認証 | Supabase（まだつないでいない） |
