@@ -1,0 +1,38 @@
+name: CI
+
+# PR を出したとき・更新したときと、main に入ったときに走る
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# このワークフローは、コードを読むだけ。書き込む権限は与えない
+permissions:
+  contents: read
+
+# 同じ PR に続けて push したら、古いほうの実行を止める
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: コードを取ってくる
+        uses: actions/checkout@v7
+
+      - name: Node.js を用意する（バージョンは .nvmrc に合わせる）
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: ライブラリを入れる（package-lock.json どおりに）
+        run: npm ci
+
+      - name: 検査（型・lint・テスト）
+        run: npm run check
+
+      - name: ビルド
+        run: npm run build
