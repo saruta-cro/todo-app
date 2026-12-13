@@ -40,12 +40,19 @@ Node.js は 22 を使う（`.nvmrc`）。
 2. `main` から作業ブランチを切る（`feature/<Issue番号>-<内容>`）
 3. 実装してコミットする（コミット前に `npm run check` が走る）
 4. 作業ブランチを push して、PR を出す（`Closes #<番号>` を書く）
-5. CI が緑になったのを確かめ、差分を読んで、マージする
+5. CI が緑になったのを確かめ、確認用 URL で動きを見て、差分を読んで、マージする
+
+`main` にはブランチ保護をかけている（GitHub の Settings → Branches）。
+
+- PR を通さない push は断られる
+- CI の `check` が緑で、最新の `main` を取り込んでいないと、マージできない
+- 管理者にも例外なく適用される
 
 ## 環境
 
 | 何 | どこ |
 |---|---|
 | リポジトリ・チケット・CI | https://github.com/saruta-cro/todo-app |
-| ホスティング | Vercel（まだつないでいない） |
+| 本番 | https://todo-app-nu-two-78.vercel.app |
+| ホスティング | Vercel。`main` に入ると本番に出る。PR を出すと、その PR 専用の確認用 URL が発行される |
 | DB・認証 | Supabase（まだつないでいない） |
