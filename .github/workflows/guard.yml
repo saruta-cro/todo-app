@@ -1,0 +1,51 @@
+name: 検査の変更を知らせる
+
+# PR が検査の側のファイル（テスト・lint や型の設定・CI・フック）を変えていたら、PR にコメントで知らせる。
+# 知らせるだけで、マージは止めない（必須の検査にしない）。変更が正しいかどうかは、人が見る。
+on:
+  pull_request:
+
+# 既定では何の権限も与えない。要る分だけ、下のジョブに付ける
+permissions: {}
+
+# 同じ PR に続けて push したら、古いほうの実行を止める（コメントを2つ書かないため）
+concurrency:
+  group: guard-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  guard:
+    name: 検査の変更を知らせる
+    runs-on: ubuntu-latest
+    # CI（ci.yml）とは別にしてある。コードを動かすほうには、書き込みの権限を渡さないため
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      # PR のコードは取ってこない。向き先（main）にあるスクリプトだけを動かす。
+      # PR の中でスクリプトを書き換えても、この実行には効かない
+      - name: 向き先のブランチのスクリプトを取ってくる（PR のコードではない）
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+
+      - name: Node.js を用意する（バージョンは .nvmrc に合わせる）
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+
+      # ライブラリは入れない（npm ci をしない）。Node だけで動く
+      - name: 変わったファイルを見て、PR に知らせる
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          FROM_FORK: ${{ github.event.pull_request.head.repo.full_name != github.repository }}
+        run: |
+          if [ ! -f .github/scripts/guard-checks-run.mjs ]; then
+            echo "::notice::向き先のブランチに、知らせのスクリプトがまだありません。何もせずに終わります。"
+            exit 0
+          fi
+          node .github/scripts/guard-checks-run.mjs
