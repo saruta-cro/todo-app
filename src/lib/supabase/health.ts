@@ -32,3 +32,5 @@ function projectLabel(url: string): string {
   const host = new URL(url).hostname;
   return host.split(".")[0].slice(0, 6);
 }
+
+// 試し（#20）: 検査の変更をなくす
